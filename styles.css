@@ -1,0 +1,101 @@
+/* === GLOBAL APP STYLING === */
+html, body, [class*="block-container"] {
+    background: linear-gradient(180deg, #f5f7fa 0%, #e8eef5 100%);
+    font-family: 'Inter', 'Segoe UI', Roboto, sans-serif;
+    color: #222;
+}
+
+/* === SIDEBAR === */
+section[data-testid="stSidebar"] {
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(10px);
+    border-right: 1px solid rgba(0, 0, 0, 0.05);
+}
+section[data-testid="stSidebar"] .stMarkdown, section[data-testid="stSidebar"] .stSelectbox {
+    font-size: 0.95rem;
+    color: #222;
+}
+
+/* === HEADERS === */
+h1, h2, h3, h4 {
+    font-weight: 600;
+    color: #045d56;
+    letter-spacing: 0.3px;
+}
+h1 { font-size: 2rem; }
+h2 { font-size: 1.4rem; }
+
+/* === TABS === */
+.stTabs [role="tablist"] {
+    border-bottom: 2px solid #e0e0e0;
+    margin-bottom: 20px;
+}
+.stTabs [role="tab"] {
+    font-weight: 600;
+    padding: 10px 24px;
+    border-radius: 10px 10px 0 0;
+    color: #045d56;
+    background: rgba(255, 255, 255, 0.8);
+    transition: all 0.2s ease;
+}
+.stTabs [role="tab"][aria-selected="true"] {
+    background: white;
+    box-shadow: 0px -3px 10px rgba(0,0,0,0.05);
+    border-bottom: 3px solid #009688;
+    color: #009688;
+}
+
+/* === CARDS === */
+div[data-testid="stMarkdownContainer"] div.alert-card {
+    background: rgba(255,255,255,0.85);
+    backdrop-filter: blur(8px);
+    border-radius: 15px;
+    padding: 16px 20px;
+    margin: 10px 0;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    animation: fadeIn 0.6s ease-in-out;
+}
+div.alert-card h4 {
+    margin: 0;
+    color: #045d56;
+    font-weight: 600;
+}
+div.alert-card span {
+    color: #444;
+    font-size: 0.9rem;
+}
+
+/* === METRIC CARD GLOW EFFECT === */
+@keyframes pulseGlow {
+  from { box-shadow: 0 0 12px rgba(0,150,136,0.3); }
+  to   { box-shadow: 0 0 30px rgba(0,150,136,0.7); }
+}
+
+/* === SLIDERS === */
+div[data-baseweb="slider"] {
+    color: #009688;
+}
+div[data-baseweb="slider"] [role="slider"] {
+    background: #009688 !important;
+}
+
+/* === MAPBOX CONTAINER === */
+.mapboxgl-canvas {
+    border-radius: 16px !important;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+/* === ANIMATIONS === */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* === FORECAST CARDS === */
+div[data-testid="stMarkdownContainer"] div[style*="border-radius:16px"] {
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+div[data-testid="stMarkdownContainer"] div[style*="border-radius:16px"]:hover {
+    transform: scale(1.02);
+    box-shadow: 0 6px 16px rgba(0,0,0,0.15);
+}
